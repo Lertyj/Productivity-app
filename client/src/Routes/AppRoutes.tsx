@@ -6,19 +6,22 @@ import ForgotPassword from "../Content/Authentication/ForgotPassword/ForgotPassw
 import Registration from "../Content/Authentication/Registration/Registration";
 
 import Home from "../Content/Home/Home";
+import BoardPage from "../Content/Board/BoardPage";
 import { useAuth } from "../Context/AuthContext";
 import Profile from "../Content/Profile/Profile";
 
 function AppRoutes() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) return null;
 
   return (
     <Routes>
       <Route path="/" element={isAuthenticated ? <Home /> : <Start />} />
-      {/* <Route 
-        path="/board/:boardId" 
-        element={isAuthenticated ? <BoardPage /> : <Navigate to="/" />} 
-      /> */}
+      <Route
+        path="/board/:boardId"
+        element={isAuthenticated ? <BoardPage /> : <Navigate to="/" />}
+      />
       <Route
         path="/profile"
         element={isAuthenticated ? <Profile /> : <Navigate to="/" />}

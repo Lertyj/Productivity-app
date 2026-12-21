@@ -1,0 +1,700 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: modalSlide 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes modalSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.btnClose {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #61758a;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.btnClose:hover {
+  color: #172b4d;
+}
+
+.modalBody {
+  padding: 16px 20px;
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.modalFooter {
+  padding: 12px 20px;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.formGroup {
+  margin-bottom: 14px;
+}
+
+.formLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #61758a;
+}
+
+.formInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: #3BAF58;
+}
+
+.dateTimeRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* DatePicker */
+.datePickerWrapper {
+  flex: 1;
+  min-width: 150px;
+}
+
+.datePickerInputRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dateInput {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.dateInput:focus {
+  outline: none;
+  border-color: #3BAF58;
+}
+
+.btnCalendarToggle {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 32px;
+  height: 34px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btnCalendarToggle:hover {
+  background: #f4f5f7;
+}
+
+.btnClear {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 28px;
+  height: 34px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #61758a;
+  padding: 0;
+}
+
+.btnClear:hover {
+  background: #ffe6e6;
+  color: #EC1D1D;
+}
+
+.datePickerCalendar {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  width: 260px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-top: 0;
+}
+
+.datePickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.btnNav {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btnNav:hover {
+  background: #f4f5f7;
+}
+
+.monthYear {
+  font-size: 14px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.datePickerGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekdayRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #61758a;
+  padding: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.dayCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0;
+}
+
+.dayBtn {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  border: none;
+  background: none;
+  font-size: 12px;
+  cursor: pointer;
+  color: #172b4d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.dayBtn:hover {
+  background: #f4f5f7;
+}
+
+.daySelected {
+  background: #3BAF58;
+  color: #fff;
+}
+
+/* TimeInput */
+.timeInputWrapper {
+  flex: 1;
+  min-width: 110px;
+}
+
+.timePickerRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.timeSelect {
+  width: 55px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  box-sizing: border-box;
+  background: #fff;
+  cursor: pointer;
+}
+
+.timeSelect:focus {
+  outline: none;
+  border-color: #3BAF58;
+}
+
+.timeSeparator {
+  font-size: 14px;
+  color: #61758a;
+  line-height: 1;
+}
+
+/* TaskCard */
+.taskCard {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  height: auto;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.taskCard:hover {
+  border-color: #3BAF58;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.taskCard.dragging {
+  opacity: 0.5;
+  border-color: #3BAF58;
+  transform: scale(0.98);
+}
+
+.taskCard.taskHover {
+  background: #e8f4ea;
+  border: 2px dashed #3BAF58;
+  margin: -4px;
+  padding: 6px 8px;
+}
+
+.taskCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.taskTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #172b4d;
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.taskActions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.taskCard:hover .taskActions {
+  opacity: 1;
+}
+
+.btnEdit,
+.btnDelete {
+  border-radius: 4px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #61758a;
+  min-width: max-content;
+  padding: 6px 10px;
+  height: auto;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.btnEdit:hover {
+  background: #f4f5f7;
+  color: #3BAF58;
+}
+
+.btnDelete:hover {
+  background: #ffe6e6;
+  color: #EC1D1D;
+}
+
+.taskDeadline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #61758a;
+  margin-bottom: 6px;
+}
+
+.deadlineIcon {
+  font-size: 14px;
+}
+
+.deadlineText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.taskDescription {
+  font-size: 13px;
+  color: #61758a;
+  margin-top: 6px;
+  word-wrap: break-word;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.descIcon {
+  font-size: 14px;
+}
+
+.descText {
+  flex: 1;
+}
+
+.descriptionSection {
+  margin-top: 10px;
+}
+
+.descriptionEditor {
+  margin-top: 10px;
+}
+
+.descriptionTextarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+}
+
+.descriptionTextarea:focus {
+  outline: none;
+  border-color: #3BAF58;
+}
+
+.descriptionActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Tags */
+.tagsSection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tagBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  cursor: default;
+}
+
+.tagRemove {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.tagRemove:hover {
+  color: #fff;
+}
+
+.btnAddTag {
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #61758a;
+  font-size: 13px;
+  padding: 6px 12px;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.btnAddTag:hover {
+  background: #f4f5f7;
+}
+
+/* TagEditor */
+.colorPalette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.colorSwatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.colorSwatch:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.colorSwatchActive {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #61758a;
+}
+
+.tagPreview {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.tagPreviewBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tagEditorOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 20px;
+}
+
+.tagEditor {
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: modalSlide 0.2s ease;
+}
+
+.tagEditorTitle {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #172b4d;
+  padding: 0 20px;
+}
+
+.tagEditorBody {
+  padding: 0 20px 16px 20px;
+}
+
+.tagEditorActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 0 20px 20px 20px;
+}
+
+.btnSaveTag {
+  background: #3BAF58;
+  border: none;
+  color: #fff;
+}
+
+.btnSaveTag:hover {
+  background: #2e9448;
+}
+
+/* Buttons */
+.btnCancel,
+.btnSave,
+.btnEdit,
+.btnDeleteDesc,
+.btnAddDesc,
+.btnSaveTag,
+.btnDeleteTag,
+.btnDeleteModal {
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnCancel {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #61758a;
+}
+
+.btnCancel:hover {
+  background: #f4f5f7;
+}
+
+.btnSave {
+  background: #3BAF58;
+  border: none;
+  color: #fff;
+}
+
+.btnSave:hover {
+  background: #2e9448;
+}
+
+.btnSave:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btnEdit {
+  background: #f4f5f7;
+  border: 1px solid #ccc;
+  color: #61758a;
+}
+
+.btnEdit:hover {
+  background: #e5e5e5;
+}
+
+.btnDelete,
+.btnDeleteDesc,
+.btnDeleteTag,
+.btnDeleteModal {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #EC1D1D;
+}
+
+.btnDelete:hover,
+.btnDeleteDesc:hover,
+.btnDeleteTag:hover,
+.btnDeleteModal:hover {
+  background: #ffe6e6;
+}
+
+.btnAddDesc {
+  background: transparent;
+  border: none;
+  color: #3BAF58;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+}
+
+.btnAddDesc:hover {
+  text-decoration: underline;
+}
+
+.errorMessage {
+  background: #ffe6e6;
+  color: #EC1D1D;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}

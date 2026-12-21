@@ -1,10 +1,25 @@
 import { body } from "express-validator";
 
+const tagColorRegex = /^#([0-9A-Fa-f]{3}){1,2}$/;
+
 export const createTaskValidation = [
-  body("title", "Название задачи обязательно").isLength({ min: 3 }).isString(),
-  body("description", "Описание задачи должно быть строкой")
+  body("title", "Название задачи обязательно").isLength({ min: 1 }).isString().trim(),
+  body("description", "Описание задачи должно быть строкой").optional().isString(),
+  body("deadline", "Дедлайн должен быть валидной датой")
     .optional()
-    .isString(),
+    .isISO8601()
+    .toDate(),
+  body("tags", "Теги должны быть массивом")
+    .optional()
+    .isArray({ min: 0 }),
+  body("tags.*.title", "Название тега обязательно")
+    .optional({ checkFalsy: true })
+    .isLength({ min: 1 })
+    .isString()
+    .trim(),
+  body("tags.*.color", "Цвет тега должен быть в формате HEX")
+    .optional({ checkFalsy: true })
+    .matches(tagColorRegex),
   body(
     "columnId",
     "ID колонки обязательно и должно быть валидным ObjectId"
@@ -21,11 +36,27 @@ export const createTaskValidation = [
 export const updateTaskValidation = [
   body("title", "Название задачи должно быть строкой")
     .optional()
-    .isLength({ min: 3 })
-    .isString(),
+    .isLength({ min: 1 })
+    .isString()
+    .trim(),
   body("description", "Описание задачи должно быть строкой")
     .optional()
     .isString(),
+  body("deadline", "Дедлайн должен быть валидной датой")
+    .optional()
+    .isISO8601()
+    .toDate(),
+  body("tags", "Теги должны быть массивом")
+    .optional()
+    .isArray({ min: 0 }),
+  body("tags.*.title", "Название тега обязательно")
+    .optional({ checkFalsy: true })
+    .isLength({ min: 1 })
+    .isString()
+    .trim(),
+  body("tags.*.color", "Цвет тега должен быть в формате HEX")
+    .optional({ checkFalsy: true })
+    .matches(tagColorRegex),
   body("columnId", "ID колонки должно быть валидным ObjectId")
     .optional()
     .isMongoId(),

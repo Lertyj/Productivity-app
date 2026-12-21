@@ -6,7 +6,6 @@ async function handleResponse(response: Response): Promise<AuthResponse> {
     const data = await response.json();
 
     if (!response.ok) {
-      const data = await response.json();
       return {
         success: false,
         message: data.message || "Authorization required",

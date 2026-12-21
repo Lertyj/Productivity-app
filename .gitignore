@@ -7,11 +7,19 @@
 
 # testing
 /coverage
-
+# Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+client/test-results/
+client/playwright-report/
+client/blob-report/
 # production
 /build
 
 # misc
+.env
 .DS_Store
 .env.local
 .env.development.local

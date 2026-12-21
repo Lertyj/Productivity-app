@@ -3,26 +3,26 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
 
-    "emitDecoratorMetadata": true, 
-    "experimentalDecorators": true, 
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
     "module": "commonjs",
-    "moduleResolution": "Node",
+    "moduleResolution": "node",
     "noEmit": true,
 
     "isolatedModules": true,
 
     "incremental": true,
-    "target": "es2022", 
-    "outDir": "./dist", 
-    "rootDir": "./", 
-    "strict": true, 
-    "esModuleInterop": true, 
-    "skipLibCheck": true, 
+    "target": "es2022",
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true, 
-    "jsx": "react-jsx", 
+    "resolveJsonModule": true,
+    "jsx": "react-jsx",
     "sourceMap": true,
-        "allowImportingTsExtensions":true,
+    "allowImportingTsExtensions": true,
     "plugins": [
       {
         "name": "next"
@@ -32,13 +32,12 @@
       "@/*": ["./*"]
     }
   },
-   "include": [
-    "next-env.d.ts", 
+  "include": [
+    "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    "**/*.d.ts", 
+    "**/*.d.ts",
     ".next/types/**/*.tsx"
   ],
-  "exclude": ["node_modules",
-    "dist" ]
+  "exclude": ["node_modules", "dist"]
 }

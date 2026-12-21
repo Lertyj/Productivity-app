@@ -1,0 +1,411 @@
+.boardPage {
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--background_menu);
+  min-height: 100vh;
+}
+
+.boardLoading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (18 - 14) + 14px);
+  color: #666;
+}
+
+.boardError,
+.boardErrorMessage {
+  padding: 20px;
+  color: var(--notification_number);
+  background: #ffe6e6;
+  border-radius: 5px;
+  margin-bottom: 16px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (16 - 14) + 14px);
+}
+
+.boardHeader {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.boardTitleSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.boardTitle {
+  font-size: calc((100vw - 360px) / (1920 - 360) * (32 - 24) + 24px);
+  font-weight: 600;
+  margin: 0;
+  color: #172b4d;
+  cursor: pointer;
+}
+
+.boardTitleInput {
+  font-size: calc((100vw - 360px) / (1920 - 360) * (32 - 24) + 24px);
+  font-weight: 600;
+  color: #172b4d;
+  border: none;
+  background: transparent;
+  outline: none;
+  width: auto;
+  min-width: 200px;
+}
+
+.btnDeleteBoard {
+  background: none;
+  border: none;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (24 - 20) + 20px);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+.btnDeleteBoard:hover {
+  opacity: 1;
+}
+
+.boardActions {
+  margin-left: auto;
+}
+
+.btnAddColumn {
+  background: var(--button_green);
+  color: var(--button_color);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (16 - 12) + 12px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.btnAddColumn:hover {
+  opacity: 0.85;
+}
+
+.addColumnForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.addColumnInput {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (16 - 12) + 12px);
+  min-width: 200px;
+  outline: none;
+}
+
+.addColumnInput:focus {
+  border-color: var(--button_green);
+}
+
+.btnAddColumnSubmit {
+  background: var(--button_green);
+  color: var(--button_color);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (16 - 12) + 12px);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btnAddColumnSubmit:hover {
+  opacity: 0.85;
+}
+
+.btnCancel {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #61758a;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (16 - 12) + 12px);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btnCancel:hover {
+  background: #f4f5f7;
+  opacity: 1;
+}
+
+.columnsContainer {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+}
+
+.columnsContainer::-webkit-scrollbar {
+  height: 8px;
+}
+
+.columnsContainer::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.column {
+  width: 300px;
+  min-width: 300px;
+  background: var(--background_menu);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.column:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.columnDragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+}
+
+.columnDragOver {
+  background: #e8f4ea;
+  border: 2px dashed var(--button_green);
+}
+
+.columnHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--background_menu);
+  border-bottom: 1px solid #ccc;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+
+.columnTitle {
+  font-size: calc((100vw - 360px) / (1920 - 360) * (18 - 14) + 14px);
+  font-weight: 600;
+  margin: 0;
+  color: #172b4d;
+  cursor: pointer;
+  flex: 1;
+}
+
+.btnDeleteColumn {
+  background: none;
+  border: none;
+  color: var(--notification_number);
+  font-size: calc((100vw - 360px) / (1920 - 360) * (20 - 16) + 16px);
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.btnDeleteColumn:hover {
+  background: #ffe6e6;
+}
+
+.tasksList {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 200px;
+}
+
+.taskCard {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.taskCard:hover {
+  border-color: var(--button_green);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.taskCard.dragging {
+  opacity: 0.5;
+  border-color: var(--button_green);
+  transform: scale(0.98);
+}
+
+.taskHover {
+  background: #e8f4ea;
+  border: 2px dashed var(--button_green);
+  margin: -4px;
+  padding: 6px 8px;
+}
+
+.taskTitle {
+  font-size: calc((100vw - 360px) / (1920 - 360) * (14 - 12) + 12px);
+  font-weight: 500;
+  color: #172b4d;
+  margin-bottom: 6px;
+  cursor: pointer;
+  word-wrap: break-word;
+}
+
+.taskDescription {
+  font-size: calc((100vw - 360px) / (1920 - 360) * (12 - 10) + 10px);
+  color: #61758a;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.btnDeleteTask {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--notification_number);
+  font-size: calc((100vw - 360px) / (1920 - 360) * (16 - 14) + 14px);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  opacity: 0;
+  line-height: 1;
+}
+
+.taskCard:hover .btnDeleteTask {
+  opacity: 1;
+}
+
+.btnDeleteTask:hover {
+  background: #ffe6e6;
+}
+
+.btnAddTask {
+  background: transparent;
+  border: none;
+  color: #61758a;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (13 - 11) + 11px);
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 4px;
+  text-align: left;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.btnAddTask:hover {
+  background: #f4f5f7;
+  color: #172b4d;
+}
+
+.addTaskForm {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.addTaskInput {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (13 - 11) + 11px);
+  outline: none;
+}
+
+.addTaskInput:focus {
+  border-color: var(--button_green);
+}
+
+.btnAddTaskSubmit {
+  background: var(--button_green);
+  color: var(--button_color);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (13 - 11) + 11px);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btnAddTaskSubmit:hover {
+  opacity: 0.85;
+}
+
+.taskEditInput {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--button_green);
+  border-radius: 4px;
+  font-size: calc((100vw - 360px) / (1920 - 360) * (13 - 11) + 11px);
+  outline: none;
+  background: #fff;
+}
+
+@media screen and (max-width: 768px) {
+  .boardPage {
+    padding: 12px;
+  }
+
+  .columnsContainer {
+    gap: 12px;
+  }
+
+  .column {
+    width: 260px;
+    min-width: 260px;
+  }
+
+  .boardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .boardActions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .btnAddColumn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .column {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .boardTitle {
+    font-size: calc((100vw - 360px) / (1920 - 360) * (24 - 20) + 20px);
+  }
+}

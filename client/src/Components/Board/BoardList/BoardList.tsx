@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { getMyBoards } from "../../../Api/Boards/boardsApi";
 import { Board } from "../../../App/Types/Type";
 import CreateBoardForm from "../CreateBoard/CreateBoardForm";
 import style from "./BoardList.module.css";
 const BoardList: React.FC = () => {
+  const navigate = useNavigate();
   const [boards, setBoards] = useState<Board[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -30,6 +32,10 @@ const BoardList: React.FC = () => {
     setIsFormOpen(false);
   };
 
+  const handleBoardClick = (boardId: string) => {
+    navigate(`/board/${boardId}`);
+  };
+
   return (
     <div className={style.wrapper}>
       <div className={style.header}>
@@ -51,7 +57,11 @@ const BoardList: React.FC = () => {
       <div className={style.list}>
         {boards.length > 0 ? (
           boards.map((board) => (
-            <div key={board._id} className={style.board}>
+            <div
+              key={board._id}
+              className={style.board}
+              onClick={() => handleBoardClick(board._id)}
+            >
               {board.title}
             </div>
           ))

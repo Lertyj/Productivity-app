@@ -5,6 +5,9 @@ declare global {
   namespace Express {
     interface Request {
       userId?: string;
+      user?: {
+        _id: string;
+      };
     }
   }
 }
@@ -12,6 +15,8 @@ declare global {
 export interface ITask {
   title: string;
   description?: string;
+  deadline?: Date;
+  tags?: { title: string; color: string }[];
   columnId: Types.ObjectId;
   boardId: Types.ObjectId;
   order: number;
@@ -28,6 +33,7 @@ export interface IColumnDocument extends IColumn, Document {}
 
 export interface IBoard {
   title: string;
+  description?: string;
   owner: Types.ObjectId;
   columnIds: Types.ObjectId[];
 }
@@ -66,4 +72,33 @@ export interface JwtPayload {
 }
 export interface CreateBoardRequestBody {
   name: string;
+}
+export interface CreateColumnRequestBody {
+  title: string;
+  boardId: string;
+  order: number;
+}
+export interface CreateTaskRequestBody {
+  title: string;
+  description?: string;
+  deadline?: Date;
+  tags?: { title: string; color: string }[];
+  columnId: string;
+  boardId: string;
+  order: number;
+}
+export interface UpdateTaskRequestBody {
+  title?: string;
+  description?: string;
+  deadline?: Date | null;
+  tags?: { title: string; color: string }[];
+  columnId?: string;
+  order?: number;
+}
+export interface MoveTaskRequestBody {
+  columnId: string;
+  order: number;
+}
+export interface MoveColumnRequestBody {
+  order: number;
 }
