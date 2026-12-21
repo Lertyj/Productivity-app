@@ -1,5 +1,6 @@
 import React from "react";
 import style from "./Task.module.css";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 export interface DescriptionSectionProps {
   description?: string;
@@ -20,6 +21,7 @@ export const DescriptionSection: React.FC<DescriptionSectionProps> = ({
 }) => {
   const [text, setText] = React.useState(description || "");
   const [editMode, setEditMode] = React.useState(isEditing);
+  const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
 
   if (editMode) {
     return (
@@ -35,11 +37,11 @@ export const DescriptionSection: React.FC<DescriptionSectionProps> = ({
           <button
             className={style.btnCancel}
             data-testid="desc-cancel-btn"
-              onClick={() => {
-                setText(description || "");
-                setEditMode(false);
-                onCancel?.();
-              }}
+            onClick={() => {
+              setText(description || "");
+              setEditMode(false);
+              onCancel?.();
+            }}
           >
             Отмена
           </button>
@@ -69,12 +71,12 @@ export const DescriptionSection: React.FC<DescriptionSectionProps> = ({
               data-testid="desc-edit-btn"
               onClick={() => setEditMode(true)}
             >
-                            Редактировать
+              Редактировать
             </button>
             <button
               className={style.btnDeleteDesc}
               data-testid="desc-delete-btn"
-              onClick={() => onDelete?.()}
+              onClick={() => setShowDeleteConfirm(true)}
             >
               Удалить
             </button>
@@ -89,6 +91,19 @@ export const DescriptionSection: React.FC<DescriptionSectionProps> = ({
           Добавить описание
         </button>
       )}
+
+      <ConfirmDialog
+        isOpen={showDeleteConfirm}
+        title="Удаление описания"
+        message="Are you sure you want to delete the description?"
+        confirmLabel="Yes"
+        cancelLabel="No"
+        onConfirm={() => {
+          onDelete?.();
+          setShowDeleteConfirm(false);
+        }}
+        onCancel={() => setShowDeleteConfirm(false)}
+      />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { APIRequestContext, Page, APIRequest } from "@playwright/test";
+import { APIRequestContext, Page, expect } from "@playwright/test";
 
 export interface TestUser {
   email: string;
@@ -73,9 +73,11 @@ export async function registerViaUi(page: Page, user: TestUser): Promise<void> {
 
 /**
  * Log out the current user.
+ * Clears page cookies and navigates to home to trigger auth state change.
  */
 export async function logout(page: Page): Promise<void> {
-  await page.request.post("http://localhost:4444/auth/logout");
+  await page.context().clearCookies();
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.waitForURL("/");
 }
 
@@ -85,7 +87,7 @@ export async function logout(page: Page): Promise<void> {
 export async function createBoardViaApi(
   request: APIRequestContext,
   title: string,
-): Promise<{ id: string }> {
+): Promise<{ id: string; title: string }> {
   const res = await request.post("/api/boards", {
     data: { title },
   });
@@ -94,7 +96,7 @@ export async function createBoardViaApi(
     throw new Error(`Create board failed: ${res.status()} ${body}`);
   }
   const data = await res.json();
-  return { id: data.data?._id || data.data?.id };
+  return { id: data.data?._id || data.data?.id, title };
 }
 
 /**

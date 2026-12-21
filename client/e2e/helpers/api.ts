@@ -36,7 +36,14 @@ export async function createColumnViaApi(
     throw new Error(`Create column failed: ${res.status()} ${body}`);
   }
   const data = await res.json();
-  return data.data;
+  const column = data.data || data;
+  return {
+    id: column._id || column.id,
+    title: column.title,
+    boardId: column.boardId,
+    order: column.order,
+    taskIds: column.taskIds || [],
+  };
 }
 
 /**
@@ -78,7 +85,17 @@ export async function createTaskViaApi(
     throw new Error(`Create task failed: ${res.status()} ${body}`);
   }
   const data = await res.json();
-  return data.data;
+  const task = data.data || data;
+  return {
+    id: task._id || task.id,
+    title: task.title,
+    columnId: task.columnId,
+    boardId: task.boardId,
+    order: task.order,
+    description: task.description,
+    deadline: task.deadline,
+    tags: task.tags,
+  };
 }
 
 /**
@@ -94,7 +111,17 @@ export async function getTasksViaApi(
     throw new Error(`Get tasks failed: ${res.status()} ${body}`);
   }
   const data = await res.json();
-  return data.data || data;
+  const tasks = data.data || data;
+  return tasks.map((t: any) => ({
+    id: t._id || t.id,
+    title: t.title,
+    columnId: t.columnId,
+    boardId: t.boardId,
+    order: t.order,
+    description: t.description,
+    deadline: t.deadline,
+    tags: t.tags,
+  }));
 }
 
 /**
@@ -113,7 +140,17 @@ export async function updateTaskViaApi(
     throw new Error(`Update task failed: ${res.status()} ${body}`);
   }
   const data = await res.json();
-  return data.data;
+  const task = data.data || data;
+  return {
+    id: task._id || task.id,
+    title: task.title,
+    columnId: task.columnId,
+    boardId: task.boardId,
+    order: task.order,
+    description: task.description,
+    deadline: task.deadline,
+    tags: task.tags,
+  };
 }
 
 /**

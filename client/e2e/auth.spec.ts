@@ -42,8 +42,8 @@ test.describe("Authentication", () => {
     await expect(page).toHaveURL("/");
 
     await logout(page);
-    // Wait for the Start page to render after auth state clears
-    await expect(page.locator("text=Let's start")).toBeVisible();
+    // After logout, we should be on the home page (Start page)
+    await expect(page).toHaveURL("/");
   });
 
   test("should reject login with wrong password", async ({ page }) => {
