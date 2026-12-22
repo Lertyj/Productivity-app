@@ -19,18 +19,21 @@ export const TagsSection: React.FC<TagsSectionProps> = ({
   return (
     <div className={style.tagsSection} data-testid={dataTestid}>
       {tags.map((tag, index) => (
-        <span
-          key={index}
-          className={style.tagBadge}
-          data-testid="tag-badge"
-          style={{ backgroundColor: tag.color }}
-          onClick={(e) => {
-            e.stopPropagation();
-            onEditTag?.(tag, index);
-          }}
-        >
-          {tag.title}
+        <div key={index} className={style.tagContainer}>
           <button
+            type="button"
+            className={style.tagBadge}
+            data-testid="tag-badge"
+            style={{ backgroundColor: tag.color }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onEditTag?.(tag, index);
+            }}
+          >
+            {tag.title}
+          </button>
+          <button
+            type="button"
             className={style.tagRemove}
             data-testid="tag-remove-btn"
             onClick={(e) => {
@@ -40,7 +43,7 @@ export const TagsSection: React.FC<TagsSectionProps> = ({
           >
             ×
           </button>
-        </span>
+        </div>
       ))}
     </div>
   );

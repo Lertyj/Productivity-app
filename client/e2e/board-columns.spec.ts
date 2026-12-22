@@ -46,19 +46,20 @@ test.describe("Boards and Columns", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    // Click on the board
+    // Wait for board title then click
+    await expect(page.locator(`text=${board.title}`)).toBeVisible({ timeout: 10000 });
     await page.click(`text=${board.title}`);
     await page.waitForURL(/\/board\//);
 
     // Add a column via UI
-    await page.click('button:has-text("+ Добавить колонку"), button:has-text("Добавить колонку")');
+    await page.click('button:has-text("+ Добавить колонку")');
 
     // Wait for column input to appear
-    const columnInput = page.locator('input[placeholder*="Название колонки"], input[placeholder*="column"]');
+    const columnInput = page.locator('input[placeholder="Название колонки"]');
     await expect(columnInput).toBeVisible();
 
     await columnInput.fill("Test Column");
-    await page.click('button:has-text("Создать"), button:has-text("Create")');
+    await page.click('button[type="submit"]');
 
     await expect(page.locator("text=Test Column")).toBeVisible();
   });
@@ -66,10 +67,6 @@ test.describe("Boards and Columns", () => {
   test("should reorder columns via drag and drop and persist after reload", async ({
     page,
   }) => {
-    test.fixme(
-      "Column drag-and-drop test has issues with React + Playwright HTML5 drag simulation. Column reorder API endpoint works correctly.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -82,17 +79,17 @@ test.describe("Boards and Columns", () => {
     await logout(page);
     await loginViaUi(page, user);
 
+    await expect(page.locator(`text=${board.title}`)).toBeVisible({ timeout: 10000 });
     await page.click(`text=${board.title}`);
     await page.waitForURL(/\/board\//);
 
     // Verify column order
-    await expect(page.locator("text=Column A")).toBeVisible();
-    await expect(page.locator("text=Column B")).toBeVisible();
+    await expect(page.locator("[data-testid='column-title']:has-text('Column A')")).toBeVisible();
+    await expect(page.locator("[data-testid='column-title']:has-text('Column B')")).toBeVisible();
 
     // Drag Column B before Column A
-    // Column header h3 is inside the draggable column div
-    const columnB = page.locator(".column").filter({ hasText: "Column B" });
-    const columnA = page.locator(".column").filter({ hasText: "Column A" });
+    const columnB = page.locator("[data-testid^='column-']").filter({ hasText: "Column B" }).first();
+    const columnA = page.locator("[data-testid^='column-']").filter({ hasText: "Column A" }).first();
 
     await columnB.dragTo(columnA);
 
@@ -101,9 +98,9 @@ test.describe("Boards and Columns", () => {
     await page.waitForURL(/\/board\//);
 
     // Verify order persisted - Column B should come first
-    const columns = page.locator(".column-title, [class*='column-title']");
-    const firstColumn = columns.first();
-    await expect(firstColumn).toContainText("Column B");
+    const columns = page.locator("[data-testid='column-title']");
+    await expect(columns.first()).toContainText("Column B");
+    await expect(columns.nth(1)).toContainText("Column A");
   });
 
   test("should rename and delete a column", async ({ page }) => {
@@ -116,6 +113,7 @@ test.describe("Boards and Columns", () => {
     await logout(page);
     await loginViaUi(page, user);
 
+    await expect(page.locator(`text=${board.title}`)).toBeVisible({ timeout: 10000 });
     await page.click(`text=${board.title}`);
     await page.waitForURL(/\/board\//);
 

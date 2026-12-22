@@ -157,7 +157,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         )}
       </div>
       {showCalendar && (
-        <div className={style.datePickerCalendar}>
+        <div className={style.datePickerCalendar} data-testid="calendar-popover">
           <div className={style.datePickerHeader}>
             <button
               className={style.btnNav}
@@ -179,10 +179,10 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               ›
             </button>
           </div>
-          <div className={style.datePickerGrid}>
-            <div className={style.weekdayRow}>
+          <div className={style.datePickerGrid} data-testid="calendar-grid">
+            <div className={style.weekdayRow} data-testid="weekday-row">
               {WEEKDAYS.map((w) => (
-                <div key={w} className={style.weekday}>
+                <div key={w} className={style.weekday} data-testid="weekday-cell">
                   {w}
                 </div>
               ))}

@@ -57,7 +57,7 @@ const BoardPage: React.FC = () => {
   }>({ draggingItem: null, hoverColumnId: null, hoverTaskIdx: null });
 
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalTask, setModalTask] = useState<Task | null>(null);
+  const [modalTask, setModalTask] = useState<Task | undefined>(undefined);
   const [modalColumnId, setModalColumnId] = useState<string | null>(null);
 
   const loadBoard = useCallback(async () => {
@@ -156,7 +156,6 @@ const BoardPage: React.FC = () => {
           })),
         };
       });
-      setEditingTask(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Ошибка обновления задачи");
     }
@@ -182,7 +181,7 @@ const BoardPage: React.FC = () => {
 
   const handleOpenTaskModal = (columnId: string, task?: Task) => {
     setModalColumnId(columnId);
-    setModalTask(task || null);
+    setModalTask(task);
     setModalOpen(true);
   };
 
@@ -203,7 +202,7 @@ const BoardPage: React.FC = () => {
       return next;
     });
     setModalOpen(false);
-    setModalTask(null);
+    setModalTask(undefined);
     setModalColumnId(null);
   };
 
@@ -219,7 +218,7 @@ const BoardPage: React.FC = () => {
       };
     });
     setModalOpen(false);
-    setModalTask(null);
+    setModalTask(undefined);
     setModalColumnId(null);
   };
 
@@ -524,6 +523,7 @@ const BoardPage: React.FC = () => {
               className={`${style.column} ${
                 isDraggingCol ? style.columnDragging : ""
               }`}
+              data-testid={`column-${column._id}`}
               draggable
               onDragStart={(e) => {
                 e.stopPropagation();
@@ -542,6 +542,7 @@ const BoardPage: React.FC = () => {
             >
               <div className={style.columnHeader}>
                 <h3
+                  data-testid="column-title"
                   onDoubleClick={() => {
                     const newTitle = prompt(
                       "Новое название колонки:",
@@ -610,7 +611,7 @@ const BoardPage: React.FC = () => {
                       onDelete={(taskId) => {
                         handleDeleteTask(taskId);
                         setModalOpen(false);
-                        setModalTask(null);
+                        setModalTask(undefined);
                       }}
                       onDragStart={(e) => {
                         e.stopPropagation();
@@ -652,7 +653,7 @@ const BoardPage: React.FC = () => {
         boardId={boardId || ""}
         onClose={() => {
           setModalOpen(false);
-          setModalTask(null);
+          setModalTask(undefined);
           setModalColumnId(null);
         }}
         onSave={handleSaveTask}

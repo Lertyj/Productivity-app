@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import style from "./Task.module.css";
 
 export interface ConfirmDialogProps {
@@ -22,21 +23,23 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 }) => {
   if (!isOpen) return null;
 
-  return (
-    <div className={style.modalOverlay} onClick={onCancel}>
-      <div className={style.modal} onClick={(e) => e.stopPropagation()}>
-        <h3 className={style.modalTitle}>{title}</h3>
-        <p className={style.modalMessage}>{message}</p>
-        <div className={style.modalActions}>
+  return createPortal(
+    <div className={style.confirmOverlay} onClick={onCancel} data-testid="confirm-dialog">
+      <div className={style.confirmPanel} onClick={(e) => e.stopPropagation()}>
+        <h3 className={style.confirmTitle}>{title}</h3>
+        <p className={style.confirmMessage}>{message}</p>
+        <div className={style.confirmActions}>
           <button
-            className={style.btnCancel}
+            type="button"
+            className={style.confirmCancelBtn}
             data-testid="confirm-cancel-btn"
             onClick={onCancel}
           >
             {cancelLabel}
           </button>
           <button
-            className={style.btnConfirm}
+            type="button"
+            className={style.confirmConfirmBtn}
             data-testid="confirm-confirm-btn"
             onClick={onConfirm}
           >
@@ -44,6 +47,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

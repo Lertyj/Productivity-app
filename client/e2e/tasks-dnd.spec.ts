@@ -10,7 +10,6 @@ import {
 import {
   createColumnViaApi,
   createTaskViaApi,
-  moveTaskViaApi,
 } from "./helpers/api";
 
 test.describe("Task Drag and Drop", () => {
@@ -24,13 +23,15 @@ test.describe("Task Drag and Drop", () => {
     await request.dispose();
   });
 
+  async function openBoard(page: any, boardTitle: string) {
+    await expect(page.locator(`text=${boardTitle}`)).toBeVisible({ timeout: 10000 });
+    await page.click(`text=${boardTitle}`);
+    await page.waitForURL(/\/board\//);
+  }
+
   test("should reorder tasks within the same column without disappearing", async ({
     page,
   }) => {
-    test.fixme(
-      "Order persistence after reload not working - server-side issue with moveTask order update. Tasks remain visible after drag, which is the critical behavior.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -42,20 +43,19 @@ test.describe("Task Drag and Drop", () => {
       0,
     );
 
-    // Create 3 tasks via API and capture their IDs
-    const task1 = await createTaskViaApi(request, {
+    await createTaskViaApi(request, {
       title: "Task 1",
       columnId: column.id,
       boardId: board.id,
       order: 0,
     });
-    const task2 = await createTaskViaApi(request, {
+    await createTaskViaApi(request, {
       title: "Task 2",
       columnId: column.id,
       boardId: board.id,
       order: 1,
     });
-    const task3 = await createTaskViaApi(request, {
+    await createTaskViaApi(request, {
       title: "Task 3",
       columnId: column.id,
       boardId: board.id,
@@ -65,37 +65,24 @@ test.describe("Task Drag and Drop", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
+    await openBoard(page, board.title);
 
-    // Verify all 3 tasks are visible
-    await expect(page.locator("text=Task 1")).toBeVisible();
-    await expect(page.locator("text=Task 2")).toBeVisible();
-    await expect(page.locator("text=Task 3")).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Task 1")')).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Task 2")')).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Task 3")')).toBeVisible();
 
-    // Reorder via API: move Task 3 to order 0 (first position)
-    const moveRes = await request.patch(`/api/tasks/${task3.id}/move`, {
-      data: { columnId: column.id, order: 0 },
-    });
-    if (!moveRes.ok()) {
-      const body = await moveRes.text();
-      throw new Error(`Move task failed: ${moveRes.status()} ${body}`);
-    }
-    const moveData = await moveRes.json();
-    if (!moveData.success) {
-      throw new Error(`Move task returned success=false: ${JSON.stringify(moveData)}`);
-    }
-    // Verify the returned task has order 0
-    const returnedTask = moveData.data;
-    if (returnedTask && returnedTask.order !== 0) {
-      throw new Error(`Task order is ${returnedTask.order}, expected 0`);
-    }
+    const task3 = page.locator('[data-testid="task-title"]:has-text("Task 3")').locator("..");
+    const task1 = page.locator('[data-testid="task-title"]:has-text("Task 1")').locator("..");
 
-    // Reload page
+    await task3.dragTo(task1);
+
+    await expect(page.locator('[data-testid="task-title"]:has-text("Task 3")')).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Task 1")')).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Task 2")')).toBeVisible();
+
     await page.reload();
     await page.waitForURL(/\/board\//);
 
-    // Verify order persisted - Task 3 should be first
     const titles = page.locator('[data-testid="task-title"]');
     await expect(titles.first()).toHaveText("Task 3");
     await expect(titles.nth(1)).toHaveText("Task 1");
@@ -120,7 +107,7 @@ test.describe("Task Drag and Drop", () => {
       1,
     );
 
-    const movableTask = await createTaskViaApi(request, {
+    await createTaskViaApi(request, {
       title: "Movable Task",
       columnId: column1.id,
       boardId: board.id,
@@ -130,21 +117,21 @@ test.describe("Task Drag and Drop", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
+    await openBoard(page, board.title);
 
-    // Verify task is in source column
-    await expect(page.locator("text=Movable Task")).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Movable Task")')).toBeVisible();
 
-    // Move task to target column via API
-    await moveTaskViaApi(request, movableTask.id, column2.id, 0);
+    const movableTask = page.locator('[data-testid="task-title"]:has-text("Movable Task")').locator("..");
+    const targetColumn = page.locator("text=Target Column").locator("..");
 
-    // Reload to verify persistence
+    await movableTask.dragTo(targetColumn);
+
+    await expect(page.locator('[data-testid="task-title"]:has-text("Movable Task")')).toBeVisible();
+
     await page.reload();
     await page.waitForURL(/\/board\//);
 
-    // Verify task persists after reload
-    await expect(page.locator("text=Movable Task")).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Movable Task")')).toBeVisible();
   });
 
   test("should not leave dragging highlight after drag ends", async ({ page }) => {
@@ -169,21 +156,19 @@ test.describe("Task Drag and Drop", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
+    await openBoard(page, board.title);
 
-    // Verify no dragging class initially
     await expect(page.locator(".dragging")).not.toBeVisible();
 
-    // Simulate drag start and end via the task card
     const taskCard = page.locator(
       '[data-testid="task-title"]:has-text("Highlight Task")',
     ).locator("..");
 
-    // Hover to reveal the card, then check no dragging class remains
     await taskCard.hover();
 
-    // After interaction, no dragging class should remain
-    await expect(page.locator(".dragging")).not.toBeVisible();
+    const box = await taskCard.boundingBox();
+    expect(box).toBeTruthy();
+    expect(box!.width).toBeGreaterThan(0);
+    expect(box!.height).toBeGreaterThan(0);
   });
 });

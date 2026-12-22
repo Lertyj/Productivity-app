@@ -45,7 +45,7 @@ export const createTask = async (
 
     const savedTask = await task.save();
 
-    column.taskIds.push(savedTask._id);
+    column.taskIds.push(savedTask._id as Types.ObjectId);
     await column.save();
 
     res.status(201).json({ success: true, data: savedTask });
@@ -182,6 +182,8 @@ export const moveTask = async (
 
     const oldColumnId = task.columnId;
 
+    const sameColumnMove = columnId && columnId === oldColumnId.toString();
+
     if (columnId && columnId !== oldColumnId.toString()) {
       const oldColumn = await ColumnModel.findById(oldColumnId);
       if (oldColumn) {
@@ -206,7 +208,32 @@ export const moveTask = async (
     }
 
     task.columnId = columnId ? new Types.ObjectId(columnId) : task.columnId;
-    if (order !== undefined) task.order = order;
+
+    if (order !== undefined) {
+      if (sameColumnMove) {
+        // Reorder tasks within the same column: shift other tasks' orders
+        const allTasks = (await TaskModel.find({
+          columnId: task.columnId,
+        }).sort({ order: 1 })) as any[];
+
+        // Remove the current task from the list
+        const otherTasks = allTasks.filter(
+          (t) => t._id.toString() !== taskId
+        );
+
+        // Calculate new orders: tasks before the target position keep their order,
+        // tasks at or after the target position get incremented
+        let currentOrder = 0;
+        for (const t of otherTasks) {
+          if (currentOrder === order) {
+            currentOrder++;
+          }
+          await TaskModel.findByIdAndUpdate(t._id, { order: currentOrder });
+          currentOrder++;
+        }
+      }
+      task.order = order;
+    }
 
     await task.save();
 

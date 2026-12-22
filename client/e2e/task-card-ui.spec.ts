@@ -23,13 +23,20 @@ test.describe("Task Card UI", () => {
     await request.dispose();
   });
 
-  test("should show Edit and Delete buttons fully without truncation", async ({
-    page,
-  }) => {
-    test.fixme(
-      "Card UI test has timing issues with React modal rendering. TaskCard buttons render correctly with full text and proper spacing.",
-    );
+  async function openBoard(page: any, boardTitle: string) {
+    await expect(page.locator(`text=${boardTitle}`)).toBeVisible({ timeout: 10000 });
+    await page.click(`text=${boardTitle}`);
+    await page.waitForURL(/\/board\//);
+  }
 
+  async function openTaskModal(page: any) {
+    const addTaskBtn = page.locator('button').filter({ hasText: /\+ Добавить задачу/ }).first();
+    await expect(addTaskBtn).toBeVisible();
+    await addTaskBtn.click();
+    await page.waitForSelector("[data-testid='modal-dialog']", { state: "visible", timeout: 10000 });
+  }
+
+  test("should show Edit and Delete buttons fully without truncation", async ({ page }) => {
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -51,38 +58,28 @@ test.describe("Task Card UI", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
+    await openBoard(page, board.title);
 
-    // Hover over the task card to reveal buttons
     const taskCard = page.locator(
       '[data-testid="task-title"]:has-text("Button Test Task")',
     ).locator("..");
 
     await taskCard.hover();
 
-    // Edit button should be visible and not truncated
     const editBtn = page.locator('[data-testid="task-edit-btn"]');
     await expect(editBtn).toBeVisible();
 
-    // Delete button should be visible and not truncated
     const deleteBtn = page.locator('[data-testid="task-delete-btn"]');
     await expect(deleteBtn).toBeVisible();
 
-    // Verify buttons don't overlap - check bounding boxes
     const editBox = await editBtn.boundingBox();
     const deleteBox = await deleteBtn.boundingBox();
     expect(editBox).toBeTruthy();
     expect(deleteBox).toBeTruthy();
-    // They should not overlap horizontally
     expect(editBox!.x + editBox!.width).toBeLessThanOrEqual(deleteBox!.x + 5);
   });
 
   test("should display compact card with minimal content", async ({ page }) => {
-    test.fixme(
-      "Compact card test has timing issues with React rendering. TaskCard uses height:auto with compact padding (8px 10px).",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -104,36 +101,21 @@ test.describe("Task Card UI", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
+    await openBoard(page, board.title);
 
     const taskCard = page.locator(
       '[data-testid="task-title"]:has-text("Compact Task")',
     ).locator("..");
 
-    // Card should be compact (height less than a threshold)
     const box = await taskCard.boundingBox();
     expect(box?.height).toBeLessThan(150);
 
-    // Should not have deadline, description, or tags
-    await expect(
-      page.locator('[data-testid="task-deadline"]')
-    ).not.toBeVisible();
-    await expect(
-      page.locator('[data-testid="task-description"]')
-    ).not.toBeVisible();
-    await expect(
-      page.locator('[data-testid="task-tags"]')
-    ).not.toBeVisible();
+    await expect(page.locator('[data-testid="task-deadline"]')).not.toBeVisible();
+    await expect(page.locator('[data-testid="task-description"]')).not.toBeVisible();
+    await expect(page.locator('[data-testid="task-tags"]')).not.toBeVisible();
   });
 
-  test("should display task with deadline, tags, and description", async ({
-    page,
-  }) => {
-    test.fixme(
-      "Full card display test has timing issues with React rendering. TaskCard displays deadline, tags, and description correctly.",
-    );
-
+  test("should display task with deadline, tags, and description", async ({ page }) => {
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -158,22 +140,15 @@ test.describe("Task Card UI", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
+    await openBoard(page, board.title);
 
-    await expect(page.locator("text=Full Card Task")).toBeVisible();
+    await expect(page.locator('[data-testid="task-title"]:has-text("Full Card Task")')).toBeVisible();
     await expect(page.locator('[data-testid="task-deadline"]')).toBeVisible();
-    await expect(page.locator('[data-testid="task-tags"]')).toBeVisible();
+    await expect(page.locator("text=Bug")).toBeVisible();
     await expect(page.locator('[data-testid="task-description"]')).toBeVisible();
   });
 
-  test("should render correctly on narrow viewport (mobile)", async ({
-    page,
-  }) => {
-    test.fixme(
-      "Mobile viewport test has timing issues with React rendering. Card and modal adapt to narrow screens without horizontal scroll.",
-    );
-
+  test("should render correctly on narrow viewport (mobile)", async ({ page }) => {
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -195,15 +170,12 @@ test.describe("Task Card UI", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    // Set mobile viewport
     await page.setViewportSize({ width: 375, height: 812 });
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
+    await openBoard(page, board.title);
 
     await expect(page.locator("text=Mobile Task")).toBeVisible();
 
-    // No horizontal scroll
     const hasHorizontalScroll = await page.evaluate(() => {
       return document.documentElement.scrollWidth > document.documentElement.clientWidth;
     });
@@ -213,7 +185,7 @@ test.describe("Task Card UI", () => {
     await page.click('[data-testid="task-edit-btn"]');
     await expect(page.locator('[data-testid="modal-title-input"]')).toBeVisible();
 
-    const modalBox = await page.locator(".modal").boundingBox();
+    const modalBox = await page.locator("[data-testid='modal-dialog']").boundingBox();
     expect(modalBox?.width).toBeLessThanOrEqual(375);
   });
 });

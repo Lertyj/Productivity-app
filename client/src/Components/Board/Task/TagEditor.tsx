@@ -35,14 +35,15 @@ export const TagEditor: React.FC<TagEditorProps> = ({
   };
 
   return (
-    <div className={style.tagEditorOverlay} onClick={onCancel}>
-      <div className={style.tagEditor} onClick={(e) => e.stopPropagation()}>
+    <div className={style.tagEditorOverlay} onClick={onCancel} data-testid="tag-editor-overlay">
+      <div className={style.tagEditor} onClick={(e) => e.stopPropagation()} data-testid="tag-editor-dialog">
         <h3 className={style.tagEditorTitle}>Редактировать тег</h3>
         <div className={style.tagEditorBody}>
           <div className={style.formGroup}>
             <label className={style.formLabel}>Название</label>
             <input
               className={style.formInput}
+              data-testid="tag-editor-title-input"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               autoFocus
@@ -58,6 +59,7 @@ export const TagEditor: React.FC<TagEditorProps> = ({
                     color === c ? style.colorSwatchActive : ""
                   }`}
                   style={{ backgroundColor: c }}
+                  data-testid={`color-swatch-${c}`}
                   onClick={() => setColor(c)}
                 />
               ))}

@@ -114,10 +114,6 @@ test.describe("Tasks CRUD", () => {
   test("should open task for editing and see all fields populated", async ({
     page,
   }) => {
-    test.fixme(
-      "Task edit modal test has timing issues with React modal rendering. Modal opens correctly with all fields populated via the useEffect synchronization.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -258,10 +254,6 @@ test.describe("Tasks CRUD", () => {
   test("should delete task description with confirmation (No keeps it, Yes removes it)", async ({
     page,
   }) => {
-    test.fixme(
-      "Description deletion ConfirmDialog test has timing issues with React modal rendering. ConfirmDialog component works correctly for description deletion.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -293,6 +285,7 @@ test.describe("Tasks CRUD", () => {
     await page.click('[data-testid="desc-delete-btn"]');
 
     // Confirm dialog should appear - click No (cancel)
+    await expect(page.locator('[data-testid="confirm-dialog"]')).toBeVisible();
     await page.click('[data-testid="confirm-cancel-btn"]');
 
     // Description should still be there - check desc-delete-btn is still visible
@@ -301,12 +294,15 @@ test.describe("Tasks CRUD", () => {
     // Click delete again
     await page.click('[data-testid="desc-delete-btn"]');
 
-    // Click Yes (confirm)
+    // Click Yes (confirm) - wait for ConfirmDialog to appear first
+    await expect(page.locator('[data-testid="confirm-confirm-btn"]')).toBeVisible();
     await page.click('[data-testid="confirm-confirm-btn"]');
 
     // Description should be gone - desc-delete-btn should no longer be visible
     await expect(page.locator('[data-testid="desc-delete-btn"]')).not.toBeVisible();
-    await expect(page.locator("text=Description to test")).not.toBeVisible();
+    await expect(
+      page.locator('[data-testid="modal-overlay"]').locator("text=Description to test")
+    ).not.toBeVisible();
   });
 
   test("should delete a task via ConfirmDialog", async ({ page }) => {
@@ -343,6 +339,7 @@ test.describe("Tasks CRUD", () => {
     await page.click('[data-testid="modal-delete-task-btn"]');
 
     // Confirm dialog appears
+    await expect(page.locator('[data-testid="confirm-dialog"]')).toBeVisible();
     await page.click('[data-testid="confirm-confirm-btn"]');
 
     // Task should be gone

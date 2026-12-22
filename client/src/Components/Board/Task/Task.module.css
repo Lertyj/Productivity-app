@@ -485,22 +485,41 @@
   color: #fff;
   font-size: 12px;
   font-weight: 500;
+  cursor: pointer;
+  z-index: 1050;
+  border: none;
+  background: none;
+  margin: 0;
+  font-family: inherit;
+}
+
+.tagContainer {
+  display: inline-flex;
+  align-items: center;
   position: relative;
-  cursor: default;
+  gap: 6px;
 }
 
 .tagRemove {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 16px;
-  cursor: pointer;
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  font-size: 14px;
   line-height: 1;
-  padding: 0 2px;
+  padding: 0;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1060;
 }
 
 .tagRemove:hover {
   color: #fff;
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .btnAddTag {
@@ -697,4 +716,87 @@
   border-radius: 4px;
   font-size: 13px;
   margin-bottom: 12px;
+}
+
+/* ConfirmDialog */
+.confirmOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 20px;
+}
+
+.confirmPanel {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 360px;
+  width: 90%;
+  padding: 16px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.confirmTitle {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #172b4d;
+  line-height: 1.4;
+}
+
+.confirmMessage {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #61758a;
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.confirmCancelBtn,
+.confirmConfirmBtn {
+  type: button;
+  padding: 6px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  min-width: max-content;
+  height: auto;
+  line-height: 1.2;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.confirmCancelBtn {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #61758a;
+}
+
+.confirmCancelBtn:hover {
+  background: #f4f5f7;
+}
+
+.confirmConfirmBtn {
+  background: #3BAF58;
+  border: none;
+  color: #fff;
+}
+
+.confirmConfirmBtn:hover {
+  background: #2e9448;
 }

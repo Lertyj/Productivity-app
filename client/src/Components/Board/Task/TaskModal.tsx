@@ -195,8 +195,8 @@ export const TaskModal: React.FC<TaskModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className={style.modalOverlay} onClick={onClose}>
-      <div className={style.modal} onClick={(e) => e.stopPropagation()}>
+    <div className={style.modalOverlay} onClick={onClose} data-testid="modal-overlay">
+      <div className={style.modal} onClick={(e) => e.stopPropagation()} data-testid="modal-dialog">
         <div className={style.modalHeader}>
           <h3 className={style.modalTitle}>
             {isEditing ? "Редактировать задачу" : "Новая задача"}
@@ -227,7 +227,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               <DatePicker
                 value={deadline}
                 onChange={setDeadline}
-                data-testid="modal-date-picker"
+                dataTestid="modal-date-picker"
               />
               <TimeInput value={time} onChange={setTime} />
             </div>
@@ -237,7 +237,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
             description={description}
             onSave={handleUpdateDescription}
             onDelete={handleDeleteDescription}
-            data-testid="modal-description-section"
+            dataTestid="modal-description-section"
           />
 
           <div className={style.formGroup}>
@@ -318,3 +318,4 @@ export const TaskModal: React.FC<TaskModalProps> = ({
     </div>
   );
 };
+

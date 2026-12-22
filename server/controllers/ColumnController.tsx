@@ -38,7 +38,7 @@ export const createColumn = async (
 
     const savedColumn = await column.save();
 
-    board.columnIds.push(savedColumn._id);
+    board.columnIds.push(savedColumn._id as Types.ObjectId);
     await board.save();
 
     res.status(201).json({ success: true, data: savedColumn });

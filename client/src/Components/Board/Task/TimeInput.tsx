@@ -34,6 +34,7 @@ export const TimeInput: React.FC<TimeInputProps> = ({
       <div className={style.timePickerRow}>
         <select
           className={style.timeSelect}
+          data-testid="time-hour-select"
           value={hour || ""}
           onChange={handleHourChange}
         >
@@ -47,6 +48,7 @@ export const TimeInput: React.FC<TimeInputProps> = ({
         <span className={style.timeSeparator}>:</span>
         <select
           className={style.timeSelect}
+          data-testid="time-minute-select"
           value={minute || ""}
           onChange={handleMinuteChange}
         >

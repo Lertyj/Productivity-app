@@ -61,3 +61,20 @@ export interface AuthContextType {
   ) => Promise<AuthResponse>;
   logout: () => Promise<AuthResponse>;
 }
+
+export interface JwtPayload {
+  _id: string;
+}
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: string | string[];
+  message?: string;
+}
+
+export interface ApiErrorResponse {
+  success: boolean;
+  error: string | string[];
+  message?: string;
+}

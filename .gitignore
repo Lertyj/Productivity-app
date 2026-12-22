@@ -15,9 +15,20 @@ playwright/.cache/
 client/test-results/
 client/playwright-report/
 client/blob-report/
+AGENTS.md
 # production
 /build
+# build outputs
+dist/
 
+server/dist/
+client/build/
+*.tsbuildinfo
+dist/
+server/dist/
+client/build/
+# typescript caches
+*.tsbuildinfo
 # misc
 .env
 .DS_Store

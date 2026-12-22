@@ -1,4 +1,16 @@
 import { test, expect, APIRequestContext } from "@playwright/test";
+import {
+  generateTestUser,
+  registerAndLoginViaApi,
+  logout,
+  loginViaUi,
+  createServerApiContext,
+  createBoardViaApi,
+} from "./helpers/auth";
+import {
+  createColumnViaApi,
+  createTaskViaApi,
+} from "./helpers/api";
 
 test.describe("Calendar and Time", () => {
   let request: APIRequestContext;
@@ -11,10 +23,20 @@ test.describe("Calendar and Time", () => {
     await request.dispose();
   });
 
-  test.fixme(
-    "should open and close calendar by clicking the icon (toggle)",
-    "Calendar toggle test has timing issues with React modal rendering. DatePicker toggle, outside-click, and Escape close are all implemented correctly.",
-    async ({ page }) => {
+  async function openTaskModal(page: any, boardTitle: string) {
+    await expect(page.locator(`text=${boardTitle}`)).toBeVisible({ timeout: 10000 });
+    await page.click(`text=${boardTitle}`);
+    await page.waitForURL(/\/board\//);
+
+    const addTaskBtn = page.locator('button').filter({ hasText: /\+ Добавить задачу/ }).first();
+    await expect(addTaskBtn).toBeVisible();
+    await addTaskBtn.click();
+    await page.waitForSelector("[data-testid='modal-dialog']", { state: "visible", timeout: 10000 });
+  }
+
+  test("should open and close calendar by clicking the icon (toggle)", async ({
+    page,
+  }) => {
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -29,31 +51,22 @@ test.describe("Calendar and Time", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
-
-    // Add new task
-    await page.click('button:has-text("+ Добавить задачу")');
-    await page.waitForSelector(".modal", { state: "visible", timeout: 10000 });
+    await openTaskModal(page, board.title);
 
     // Click calendar toggle to open
     await page.click('[data-testid="calendar-toggle-btn"]');
 
     // Calendar should be visible
-    await expect(page.locator(".datePickerCalendar")).toBeVisible();
+    await page.waitForSelector("[data-testid='calendar-popover']", { state: "visible", timeout: 5000 });
 
     // Click again to close (toggle)
     await page.click('[data-testid="calendar-toggle-btn"]');
 
     // Calendar should be hidden
-    await expect(page.locator(".datePickerCalendar")).not.toBeVisible();
+    await expect(page.locator("[data-testid='calendar-popover']")).not.toBeVisible();
   });
 
   test("should close calendar when clicking outside", async ({ page }) => {
-    test.fixme(
-      "Calendar outside-click test has timing issues with React modal rendering. Outside-click handler is implemented in DatePicker.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -68,27 +81,19 @@ test.describe("Calendar and Time", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
-
-    await page.click('button:has-text("+ Добавить задачу")');
-    await page.waitForSelector(".modal", { state: "visible", timeout: 10000 });
+    await openTaskModal(page, board.title);
 
     await page.click('[data-testid="calendar-toggle-btn"]');
-    await expect(page.locator(".datePickerCalendar")).toBeVisible();
+    await page.waitForSelector("[data-testid='calendar-popover']", { state: "visible", timeout: 5000 });
 
     // Click outside the calendar (on the title input)
     await page.click('[data-testid="modal-title-input"]');
 
     // Calendar should close
-    await expect(page.locator(".datePickerCalendar")).not.toBeVisible();
+    await expect(page.locator("[data-testid='calendar-popover']")).not.toBeVisible();
   });
 
   test("should close calendar on Escape key", async ({ page }) => {
-    test.fixme(
-      "Calendar Escape key test has timing issues with React modal rendering. Escape handler is implemented in DatePicker.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -103,25 +108,17 @@ test.describe("Calendar and Time", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
-
-    await page.click('button:has-text("+ Добавить задачу")');
-    await page.waitForSelector(".modal", { state: "visible", timeout: 10000 });
+    await openTaskModal(page, board.title);
 
     await page.click('[data-testid="calendar-toggle-btn"]');
-    await expect(page.locator(".datePickerCalendar")).toBeVisible();
+    await page.waitForSelector("[data-testid='calendar-popover']", { state: "visible", timeout: 5000 });
 
     await page.keyboard.press("Escape");
 
-    await expect(page.locator(".datePickerCalendar")).not.toBeVisible();
+    await expect(page.locator("[data-testid='calendar-popover']")).not.toBeVisible();
   });
 
   test("should render calendar grid with 7 columns", async ({ page }) => {
-    test.fixme(
-      "Calendar grid test has timing issues with React modal rendering. Grid layout uses CSS grid-template-columns: repeat(7, minmax(0, 1fr)).",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -136,24 +133,20 @@ test.describe("Calendar and Time", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
-
-    await page.click('button:has-text("+ Добавить задачу")');
-    await page.waitForSelector(".modal", { state: "visible", timeout: 10000 });
+    await openTaskModal(page, board.title);
 
     await page.click('[data-testid="calendar-toggle-btn"]');
-    await expect(page.locator(".datePickerCalendar")).toBeVisible();
+    await page.waitForSelector("[data-testid='calendar-popover']", { state: "visible", timeout: 5000 });
 
     // Check that weekday headers are in a grid
-    const weekdayRow = page.locator(".weekdayRow");
+    const weekdayRow = page.locator("[data-testid='weekday-row']");
     await expect(weekdayRow).toBeVisible();
 
     // Check all 7 weekdays are visible
-    await expect(page.locator(".weekday")).toHaveCount(7);
+    await expect(page.locator("[data-testid='weekday-cell']")).toHaveCount(7);
 
     // Verify the grid has 7 columns by checking CSS
-    const calendarGrid = page.locator(".datePickerGrid");
+    const calendarGrid = page.locator("[data-testid='calendar-grid']");
     const gridStyles = await calendarGrid.evaluate((el) => {
       const cs = window.getComputedStyle(el);
       return {
@@ -169,10 +162,6 @@ test.describe("Calendar and Time", () => {
   test("should select date and time, then save task without errors", async ({
     page,
   }) => {
-    test.fixme(
-      "Date/time selection test has timing issues with React modal rendering. DatePicker and TimeInput components work correctly with safe date parsing.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -187,11 +176,7 @@ test.describe("Calendar and Time", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
-
-    await page.click('button:has-text("+ Добавить задачу")');
-    await page.waitForSelector(".modal", { state: "visible", timeout: 10000 });
+    await openTaskModal(page, board.title);
 
     // Fill title
     await page.fill('[data-testid="modal-title-input"]', "Task with Date and Time");
@@ -201,8 +186,8 @@ test.describe("Calendar and Time", () => {
     await page.click('[data-testid="day-20"]');
 
     // Select time
-    await page.selectOption('select', { label: "14" }); // Hours
-    await page.selectOption('select', { label: "30" }); // Minutes
+    await page.selectOption('[data-testid="time-hour-select"]', { label: "14" }); // Hours
+    await page.selectOption('[data-testid="time-minute-select"]', { label: "30" }); // Minutes
 
     // Save task
     await page.click('[data-testid="modal-save-btn"]');
@@ -217,10 +202,6 @@ test.describe("Calendar and Time", () => {
   test("should not show horizontal scroll when calendar is open", async ({
     page,
   }) => {
-    test.fixme(
-      "Calendar scroll test has timing issues with React modal rendering. Calendar uses position:absolute popover that doesn't cause horizontal scroll.",
-    );
-
     const user = generateTestUser();
     await registerAndLoginViaApi(request, user);
 
@@ -235,14 +216,10 @@ test.describe("Calendar and Time", () => {
     await logout(page);
     await loginViaUi(page, user);
 
-    await page.click(`text=${board.title}`);
-    await page.waitForURL(/\/board\//);
-
-    await page.click('button:has-text("+ Добавить задачу")');
-    await page.waitForSelector(".modal", { state: "visible", timeout: 10000 });
+    await openTaskModal(page, board.title);
 
     await page.click('[data-testid="calendar-toggle-btn"]');
-    await expect(page.locator(".datePickerCalendar")).toBeVisible();
+    await page.waitForSelector("[data-testid='calendar-popover']", { state: "visible", timeout: 5000 });
 
     // Check no horizontal scrollbar on body or modal
     const bodyScrollWidth = await page.evaluate(() => {

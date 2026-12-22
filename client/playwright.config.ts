@@ -2,21 +2,21 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : 1,
-  reporter: "html",
+  retries: 0,
+  workers: 1,
+  reporter: "line",
   use: {
     baseURL: "http://localhost:3000",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    video: "retain-on-failure",
-    navigationTimeout: 60000,
-    actionTimeout: 30000,
+    video: "off",
+    navigationTimeout: 20000,
+    actionTimeout: 5000,
   },
   expect: {
-    timeout: 10000,
+    timeout: 5000,
   },
   projects: [
     {
