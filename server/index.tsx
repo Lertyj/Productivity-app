@@ -6,6 +6,7 @@ import dbConnect from "./lib/dbConnect.tsx";
 import boardRouter from "./routes/BoardRoutes.tsx";
 import columnRouter from "./routes/ColumnRoutes.tsx";
 import taskRouter from "./routes/TaskRoutes.tsx";
+import pomodoroRouter from "./routes/PomodoroRoutes.tsx";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import checkAuth from "./utils/checkAuth";
@@ -63,6 +64,7 @@ async function startServer() {
   app.use("/api", boardRouter);
   app.use("/api/columns", columnRouter);
   app.use("/api/tasks", taskRouter);
+  app.use("/api/pomodoro", pomodoroRouter);
 
   const PORT = process.env.PORT || 4444;
 

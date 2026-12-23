@@ -1,0 +1,468 @@
+.wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  font-family: inherit;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #172b4d;
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+.timerCard {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.timerDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.timerDisplay [data-testid="pomodoro-timer"] {
+  font-size: 72px;
+  font-weight: 800;
+  color: #172b4d;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.modeLabel {
+  font-size: 18px;
+  font-weight: 600;
+  color: #61758a;
+  text-align: center;
+}
+
+.modeButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.modeIndicators {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.modeBtn, .modeBadge {
+  flex: 1;
+  min-width: 110px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #f4f5f7;
+  color: #61758a;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.modeBtn {
+  cursor: pointer;
+}
+
+.modeBtn:hover {
+  background: #e5e5e5;
+}
+
+.modeBtnActive {
+  background: #fff;
+  border-color: currentColor;
+  color: currentColor;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modeBadge {
+  cursor: default;
+  pointer-events: auto;
+  border-width: 1px;
+  background: #fafafa;
+  color: #61758a;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.modeBadgeActive {
+  background: #fff;
+  border-color: currentColor;
+  color: currentColor;
+  box-shadow: none;
+  border-width: 2px;
+  font-weight: 700;
+}
+
+.controlButtons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #3BAF58;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #2e9448;
+}
+
+.btnPrimary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btnSecondary {
+  flex: 1;
+  min-width: 110px;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  color: #61758a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnSecondary:hover {
+  background: #f4f5f7;
+}
+
+.errorMessage {
+  margin-top: 12px;
+  padding: 10px;
+  background: #ffe6e6;
+  color: #EC1D1D;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.statsCard {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.statsTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #172b4d;
+  margin: 0 0 16px 0;
+}
+
+.loading {
+  font-size: 14px;
+  color: #61758a;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.statsRow {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
+  flex: 1;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #61758a;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: #172b4d;
+  font-variant-numeric: tabular-nums;
+}
+
+.periodToggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.periodBtn {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #61758a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.periodBtn:hover {
+  background: #f4f5f7;
+}
+
+.periodBtnActive {
+  background: #3BAF58;
+  border-color: #3BAF58;
+  color: #fff;
+}
+
+.chartWrapper {
+  margin-top: 8px;
+}
+
+.autoStartHint {
+  margin: 10px 0 8px 0;
+  font-size: 14px;
+  color: #61758a;
+  text-align: center;
+}
+
+.chartLegend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #61758a;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.chartScroll {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.chartGrid {
+  display: grid;
+  width: 100%;
+}
+
+.chartGridDay {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.chartGridWeek {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.chartGridMonth {
+  grid-template-columns: repeat(var(--month-cols, 31), minmax(0, 1fr));
+}
+
+.chartCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.chartStackCol {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.chartBar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 2px 2px 0 0;
+}
+
+.chartLabel {
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  color: #61758a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.emptyChart {
+  font-size: 13px;
+  color: #61758a;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.settingsBtn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  color: #61758a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settingsBtn:hover:not(:disabled) {
+  background: #f4f5f7;
+}
+
+.settingsBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal overlay (onboarding & settings) */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.modalPanel {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modalTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #172b4d;
+  margin: 0 0 16px 0;
+  text-align: center;
+}
+
+.settingsForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.settingsField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settingsField label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #61758a;
+}
+
+.settingsInput {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.settingsInput:focus {
+  outline: 2px solid #3BAF58;
+  border-color: #3BAF58;
+}
+
+.settingsActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 375px) {
+  .chart {
+    height: 120px;
+  }
+
+  .chartLabels {
+    font-size: 10px;
+  }
+
+  .chartLabel {
+    min-width: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    padding: 16px 12px;
+  }
+
+  .timerDisplay [data-testid="pomodoro-timer"] {
+    font-size: 48px;
+  }
+
+  .statsRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .statItem {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-width: auto;
+  }
+
+  .periodBtn {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .modalPanel {
+    max-width: 100%;
+    padding: 16px;
+  }
+}

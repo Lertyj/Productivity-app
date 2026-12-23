@@ -7,6 +7,7 @@ import Registration from "../Content/Authentication/Registration/Registration";
 
 import Home from "../Content/Home/Home";
 import BoardPage from "../Content/Board/BoardPage";
+import Pomodoro from "../Components/Pomodoro/Pomodoro";
 import { useAuth } from "../Context/AuthContext";
 import Profile from "../Content/Profile/Profile";
 
@@ -25,6 +26,10 @@ function AppRoutes() {
       <Route
         path="/profile"
         element={isAuthenticated ? <Profile /> : <Navigate to="/" />}
+      />
+      <Route
+        path="/pomodoro"
+        element={isAuthenticated ? <Pomodoro /> : <Navigate to="/" />}
       />
 
       <Route

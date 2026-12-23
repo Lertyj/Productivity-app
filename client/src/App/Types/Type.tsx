@@ -78,3 +78,47 @@ export interface ApiErrorResponse {
   error: string | string[];
   message?: string;
 }
+
+export interface PomodoroSession {
+  _id?: string;
+  userId: string;
+  completedAt: string;
+  durationMinutes: number;
+  mode: "focus";
+  kind: "work" | "round";
+  status?: "completed" | "aborted";
+  roundId?: string;
+  roundSettings?: {
+    workCyclesTotal: number;
+    cyclesBeforeLongBreak: number;
+  };
+  completedWorkIntervals?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface PomodoroChartBar {
+  label: string;
+  completed: number;
+  incomplete: number;
+  total: number;
+}
+
+export interface PomodoroStats {
+  totalCycles: number;
+  completedCycles: number;
+  incompleteCycles: number;
+  todayCycles: number;
+  periodCycles: number;
+  chartData: PomodoroChartBar[];
+}
+
+export type PomodoroMode = "focus" | "short" | "long";
+
+export interface PomodoroSettings {
+  workMin: number;
+  shortBreakMin: number;
+  longBreakMin: number;
+  workCyclesTotal: number;
+  cyclesBeforeLongBreak: number;
+}

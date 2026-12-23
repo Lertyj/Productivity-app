@@ -26,7 +26,7 @@ function Navbar() {
               <Addtask className={style.item} />
             </button>
           </NavLink>
-          <NavLink to="/">
+          <NavLink to="/pomodoro">
             <button className={style.button}>
               <Pomodoro className={style.item} />
             </button>

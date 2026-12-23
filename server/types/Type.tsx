@@ -102,3 +102,64 @@ export interface MoveTaskRequestBody {
 export interface MoveColumnRequestBody {
   order: number;
 }
+
+export interface PomodoroSession {
+  _id?: string;
+  userId: string;
+  completedAt: Date;
+  durationMinutes: number;
+  mode: "focus";
+  kind: "work" | "round";
+  status?: "completed" | "aborted";
+  roundId?: string;
+  roundSettings?: {
+    workCyclesTotal: number;
+    cyclesBeforeLongBreak: number;
+  };
+  completedWorkIntervals?: number;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface CreatePomodoroSessionRequestBody {
+  durationMinutes: number;
+  completedAt: Date;
+  mode: "focus";
+  kind?: "work" | "round";
+  status?: "completed" | "aborted";
+  roundId?: string;
+  roundSettings?: {
+    workCyclesTotal: number;
+    cyclesBeforeLongBreak: number;
+  };
+  completedWorkIntervals?: number;
+}
+
+export interface PomodoroChartBar {
+  label: string;
+  completed: number;
+  incomplete: number;
+  total: number;
+}
+
+export interface PomodoroStatsResponse {
+  totalCycles: number;
+  completedCycles: number;
+  incompleteCycles: number;
+  todayCycles: number;
+  periodCycles: number;
+  chartData: PomodoroChartBar[];
+}
+
+export interface PomodoroStatsQuery {
+  period?: "day" | "week" | "month";
+  tz?: string;
+}
+
+export interface PomodoroSettings {
+  workMin: number;
+  shortBreakMin: number;
+  longBreakMin: number;
+  workCyclesTotal: number;
+  cyclesBeforeLongBreak: number;
+}
